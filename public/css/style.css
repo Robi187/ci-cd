@@ -1,0 +1,256 @@
+:root {
+    --hintergrund: #f4f5f7;
+    --flaeche: #ffffff;
+    --text: #1f2430;
+    --text-leise: #667085;
+    --rand: #d9dde5;
+    --akzent: #3b4cca;
+    --akzent-dunkel: #2c3a9e;
+    --ja: #1e7b45;
+    --ja-hell: #e2f4ea;
+    --wenn-noetig: #8a5a00;
+    --wenn-noetig-hell: #fdf0d2;
+    --nein: #b3261e;
+    --nein-hell: #fbe4e2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--hintergrund);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+}
+
+header {
+    background: var(--flaeche);
+    border-bottom: 1px solid var(--rand);
+}
+
+nav {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+}
+
+nav .logo {
+    font-weight: 700;
+    margin-right: 12px;
+}
+
+nav .benutzer {
+    margin-left: auto;
+    color: var(--text-leise);
+    font-size: 0.9rem;
+}
+
+a {
+    color: var(--akzent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+h1 {
+    font-size: 1.6rem;
+    margin: 0 0 20px;
+}
+
+h2 {
+    font-size: 1.15rem;
+    margin: 32px 0 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--flaeche);
+    border: 1px solid var(--rand);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--rand);
+    vertical-align: middle;
+}
+
+th {
+    background: #eceef3;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-leise);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+form {
+    margin: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="password"] {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin-top: 4px;
+    padding: 8px 10px;
+    border: 1px solid var(--rand);
+    border-radius: 6px;
+    font: inherit;
+}
+
+input[type="checkbox"] {
+    margin-right: 6px;
+}
+
+button {
+    padding: 7px 14px;
+    border: 1px solid var(--akzent);
+    border-radius: 6px;
+    background: var(--akzent);
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--akzent-dunkel);
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #9aa5f0;
+    outline-offset: 2px;
+}
+
+.abstimmen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.abstimmen button {
+    background: var(--flaeche);
+    color: var(--akzent);
+}
+
+.abstimmen button:hover {
+    background: var(--akzent);
+    color: #ffffff;
+}
+
+.loeschen {
+    background: var(--flaeche);
+    border-color: var(--nein);
+    color: var(--nein);
+}
+
+.loeschen:hover {
+    background: var(--nein);
+    color: #ffffff;
+}
+
+.status {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #eceef3;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.status-ja {
+    background: var(--ja-hell);
+    color: var(--ja);
+}
+
+.status-wenn_noetig {
+    background: var(--wenn-noetig-hell);
+    color: var(--wenn-noetig);
+}
+
+.status-nein {
+    background: var(--nein-hell);
+    color: var(--nein);
+}
+
+.zusammenfassung {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hinweis {
+    color: var(--text-leise);
+    font-size: 0.9rem;
+}
+
+.tage {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tage a,
+.tage strong {
+    padding: 4px 10px;
+    border: 1px solid var(--rand);
+    border-radius: 6px;
+    background: var(--flaeche);
+}
+
+.tage strong {
+    background: var(--akzent);
+    border-color: var(--akzent);
+    color: #ffffff;
+}
+
+.fehler {
+    padding: 10px 14px;
+    border: 1px solid var(--nein);
+    border-radius: 6px;
+    background: var(--nein-hell);
+    color: var(--nein);
+}
+
+@media (max-width: 600px) {
+    nav .benutzer {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}

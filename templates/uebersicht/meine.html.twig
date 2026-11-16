@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Meine Verfügbarkeit</h1>
+
+    <table>
+        <thead>
+            <tr><th>Tag</th><th>Meine Stimme</th><th>Abstimmen</th></tr>
+        </thead>
+        <tbody>
+            {% for t in tage %}
+                {% set datum = t|date('Y-m-d') %}
+                {% set status = stimmen[datum] ?? null %}
+                <tr>
+                    <td>{{ t|date('N') == 6 ? 'Sa' : 'So' }} {{ t|date('d.m.Y') }}</td>
+                    <td>
+                        {% if status %}
+                            <span class="status status-{{ status }}">{{ optionen[status] }}</span>
+                        {% else %}
+                            –
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form method="post" action="{{ path('uebersicht') }}" class="abstimmen">
+                            <input type="hidden" name="tag" value="{{ datum }}">
+                            {% for key, label in optionen %}
+                                <button type="submit" name="status" value="{{ key }}">{{ label }}</button>
+                            {% endfor %}
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

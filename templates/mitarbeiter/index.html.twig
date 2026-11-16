@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Mitarbeiter</h1>
+
+    <table>
+        <thead>
+            <tr><th>Benutzername</th><th>Rolle</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for m in mitarbeiter %}
+                <tr>
+                    <td>{{ m.benutzername }}</td>
+                    <td>{{ m.admin ? 'Admin' : 'User' }}</td>
+                    <td>
+                        {% if m != app.user %}
+                            <form method="post" action="{{ path('mitarbeiter_loeschen', {id: m.id}) }}">
+                                <button type="submit" class="loeschen">Löschen (inkl. aller Stimmen)</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Neuer Mitarbeiter</h2>
+    <form method="post" action="{{ path('mitarbeiter_index') }}">
+        <label>Benutzername <input type="text" name="benutzername" maxlength="180" required></label>
+        <label>Passwort <input type="password" name="passwort" required></label>
+        <label><input type="checkbox" name="admin"> Admin</label>
+        <button type="submit">Hinzufügen</button>
+    </form>
+{% endblock %}

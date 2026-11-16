@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Datenschutz</h1>
+
+    <h2>Welche Daten werden gespeichert?</h2>
+    <ul>
+        <li>Benutzername</li>
+        <li>Passwort – nur als Hash, niemand kann es im Klartext lesen, auch kein Admin</li>
+        <li>Rolle (User oder Admin)</li>
+        <li>Deine Stimmen: an welchen Wochenendtagen du „Ja", „Nein" oder „Wenn nötig" angegeben hast</li>
+    </ul>
+    <p>Mehr nicht – keine E-Mail-Adresse, keine Telefonnummer, keine Gründe für Abwesenheiten.</p>
+
+    <h2>Wozu?</h2>
+    <p>Ausschließlich zur Planung, wer an welchem Wochenende in der Bar arbeiten kann.</p>
+
+    <h2>Wer sieht die Daten?</h2>
+    <ul>
+        <li>Du siehst nur deine eigenen Stimmen.</li>
+        <li>Admins sehen die Stimmen aller Mitarbeiter, weil sie den Dienstplan erstellen. Ändern können sie die Stimmen nicht, und selbst stimmen Admins nicht ab.</li>
+    </ul>
+
+    <h2>Wie lange?</h2>
+    <ul>
+        <li>Stimmen werden {{ aufbewahrung_tage }} Tage nach dem jeweiligen Tag automatisch gelöscht.</li>
+        <li>Dein Konto bleibt bestehen, solange du im Team bist. Ein Admin kann es jederzeit löschen – dabei werden auch alle deine Stimmen gelöscht.</li>
+    </ul>
+
+    <h2>Cookies und Dritte</h2>
+    <p>
+        Es gibt nur ein einziges Cookie: das Sitzungs-Cookie für die Anmeldung. Es ist technisch notwendig
+        und wird beim Schließen des Browsers gelöscht. Es gibt kein Tracking, keine Werbung und keine
+        Inhalte von anderen Servern (keine externen Schriftarten, Skripte oder Bilder).
+    </p>
+
+    <h2>Deine Rechte</h2>
+    <p>
+        Du kannst jederzeit Auskunft über deine Daten, deren Berichtigung oder Löschung verlangen.
+        Wende dich dafür an einen Admin.
+    </p>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Wer kann am {{ tag|date('d.m.Y') }}?</h1>
+
+    <p class="tage">
+        {% for t in tage %}
+            {% set label = (t|date('N') == 6 ? 'Sa' : 'So') ~ ' ' ~ t|date('d.m.') %}
+            {% if t == tag %}
+                <strong>{{ label }}</strong>
+            {% else %}
+                <a href="{{ path('uebersicht', {datum: t|date('Y-m-d')}) }}">{{ label }}</a>
+            {% endif %}
+        {% endfor %}
+    </p>
+
+    <p class="zusammenfassung">
+        {% for key, label in optionen %}
+            <span class="status status-{{ key }}">{{ label }}: {{ anzahl[key] ?? 0 }}</span>
+        {% endfor %}
+        <span class="status">Noch offen: {{ offen }}</span>
+    </p>
+
+    <table>
+        <thead>
+            <tr><th>Mitarbeiter</th><th>Stimme</th></tr>
+        </thead>
+        <tbody>
+            {% for m in mitarbeiter %}
+                {% set status = stimmen[m.id] ?? null %}
+                <tr>
+                    <td>{{ m.benutzername }}</td>
+                    <td>
+                        {% if status %}
+                            <span class="status status-{{ status }}">{{ optionen[status] }}</span>
+                        {% else %}
+                            –
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="2">Noch keine Mitarbeiter – lege zuerst welche an.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

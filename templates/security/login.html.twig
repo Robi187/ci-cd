@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Anmelden</h1>
+
+    {% if fehler %}
+        <p class="fehler">Benutzername oder Passwort falsch.</p>
+    {% endif %}
+
+    <form method="post" action="{{ path('app_login') }}">
+        <label>Benutzername <input type="text" name="_username" value="{{ letzter_benutzername }}" required autofocus></label>
+        <label>Passwort <input type="password" name="_password" required></label>
+        <button type="submit">Anmelden</button>
+    </form>
+{% endblock %}

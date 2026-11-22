@@ -8,8 +8,12 @@
     {% endif %}
 
     <form method="post" action="{{ path('app_login') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
         <label>Benutzername <input type="text" name="_username" value="{{ letzter_benutzername }}" required autofocus></label>
         <label>Passwort <input type="password" name="_password" required></label>
+        <div class="hp" aria-hidden="true">
+            <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
         <button type="submit">Anmelden</button>
     </form>
 {% endblock %}

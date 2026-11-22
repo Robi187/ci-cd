@@ -24,6 +24,10 @@ class MitarbeiterController extends AbstractController
         UserPasswordHasherInterface $hasher,
     ): Response {
         if ($request->isMethod('POST')) {
+            if (!$this->isCsrfTokenValid('mitarbeiter_anlegen', (string) $request->request->get('_token'))) {
+                throw $this->createAccessDeniedException('Ungültiges CSRF-Token.');
+            }
+
             $benutzername = trim((string) $request->request->get('benutzername'));
             $passwort = (string) $request->request->get('passwort');
 
@@ -49,10 +53,15 @@ class MitarbeiterController extends AbstractController
 
     #[Route('/mitarbeiter/{id}/loeschen', name: 'mitarbeiter_loeschen', methods: ['POST'])]
     public function loeschen(
+        Request $request,
         Mitarbeiter $mitarbeiter,
         VerfuegbarkeitRepository $verfuegbarkeitRepo,
         EntityManagerInterface $em,
     ): Response {
+        if (!$this->isCsrfTokenValid('mitarbeiter_loeschen', (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Ungültiges CSRF-Token.');
+        }
+
         if ($mitarbeiter !== $this->getUser()) {
             $verfuegbarkeitRepo->loescheVonMitarbeiter($mitarbeiter);
             $em->remove($mitarbeiter);

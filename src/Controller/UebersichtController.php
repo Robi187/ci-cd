@@ -31,6 +31,10 @@ class UebersichtController extends AbstractController
                 throw $this->createAccessDeniedException('Admins können nicht abstimmen.');
             }
 
+            if (!$this->isCsrfTokenValid('abstimmen', (string) $request->request->get('_token'))) {
+                throw $this->createAccessDeniedException('Ungültiges CSRF-Token.');
+            }
+
             $mitarbeiter = $this->getUser();
             $tag = \DateTimeImmutable::createFromFormat('!Y-m-d', (string) $request->request->get('tag'));
             $status = (string) $request->request->get('status');

@@ -3,6 +3,7 @@
 namespace App\Command;
 
 use App\Repository\VerfuegbarkeitRepository;
+use App\Service\UebersichtCache;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -15,6 +16,7 @@ class AlteStimmenLoeschenCommand extends Command
 {
     public function __construct(
         private VerfuegbarkeitRepository $repo,
+        private UebersichtCache $uebersichtCache,
         #[Autowire('%app.aufbewahrung_tage%')]
         private int $aufbewahrungTage,
     ) {
@@ -25,6 +27,7 @@ class AlteStimmenLoeschenCommand extends Command
     {
         $stichtag = new \DateTimeImmutable(sprintf('today -%d days', $this->aufbewahrungTage));
         $anzahl = $this->repo->loescheAelterAls($stichtag);
+        $this->uebersichtCache->leeren();
 
         (new SymfonyStyle($input, $output))->success(sprintf(
             '%d Stimme(n) vor dem %s gelöscht (Aufbewahrung: %d Tage).',

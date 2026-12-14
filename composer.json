@@ -15,6 +15,7 @@
         "doctrine/orm": "^3.5",
         "fakerphp/faker": "^1.24",
         "nelmio/cors-bundle": "^2.6",
+        "predis/predis": "^3.8",
         "runtime/frankenphp-symfony": "^0.2.0",
         "symfony/console": "7.3.*",
         "symfony/dotenv": "7.3.*",
@@ -28,8 +29,8 @@
         "symfony/translation": "7.3.*",
         "symfony/twig-bundle": "7.3.*",
         "symfony/validator": "7.3.*",
-        "symfonycasts/verify-email-bundle": "^1",
         "symfony/yaml": "7.3.*",
+        "symfonycasts/verify-email-bundle": "^1",
         "twig/extra-bundle": "^2.12|^3.0",
         "twig/twig": "^2.12|^3.0"
     },

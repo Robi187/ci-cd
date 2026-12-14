@@ -10,7 +10,9 @@
         <tbody>
             {% for m in mitarbeiter %}
                 <tr>
-                    <td>{{ m.benutzername}}</td>
+                    {% autoescape %}
+                        <td>{{ m.benutzername}}</td>
+                    {% endautoescape %}
                     <td>{{ m.admin ? 'Admin' : 'User' }}</td>
                     <td>
                         {% if m != app.user %}

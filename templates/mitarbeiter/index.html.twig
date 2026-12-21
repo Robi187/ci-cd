@@ -10,11 +10,14 @@
         <tbody>
             {% for m in mitarbeiter %}
                 <tr>
-                    <td>{{ m.benutzername }}</td>
+                    {% autoescape %}
+                        <td>{{ m.benutzername}}</td>
+                    {% endautoescape %}
                     <td>{{ m.admin ? 'Admin' : 'User' }}</td>
                     <td>
                         {% if m != app.user %}
                             <form method="post" action="{{ path('mitarbeiter_loeschen', {id: m.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('mitarbeiter_loeschen') }}">
                                 <button type="submit" class="loeschen">Löschen (inkl. aller Stimmen)</button>
                             </form>
                         {% endif %}
@@ -26,6 +29,7 @@
 
     <h2>Neuer Mitarbeiter</h2>
     <form method="post" action="{{ path('mitarbeiter_index') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('mitarbeiter_anlegen') }}">
         <label>Benutzername <input type="text" name="benutzername" maxlength="180" required></label>
         <label>Passwort <input type="password" name="passwort" required></label>
         <label><input type="checkbox" name="admin"> Admin</label>

@@ -3,8 +3,8 @@
 namespace App\Controller;
 
 use App\Entity\Verfuegbarkeit;
-use App\Repository\MitarbeiterRepository;
 use App\Repository\VerfuegbarkeitRepository;
+use App\Service\UebersichtCache;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,15 +20,19 @@ class UebersichtController extends AbstractController
     #[Route('/', name: 'uebersicht', methods: ['GET', 'POST'])]
     public function index(
         Request $request,
-        MitarbeiterRepository $mitarbeiterRepo,
         VerfuegbarkeitRepository $verfuegbarkeitRepo,
         EntityManagerInterface $em,
+        UebersichtCache $uebersichtCache,
     ): Response {
         $istAdmin = $this->isGranted('ROLE_ADMIN');
 
         if ($request->isMethod('POST')) {
             if ($istAdmin) {
                 throw $this->createAccessDeniedException('Admins können nicht abstimmen.');
+            }
+
+            if (!$this->isCsrfTokenValid('abstimmen', (string) $request->request->get('_token'))) {
+                throw $this->createAccessDeniedException('Ungültiges CSRF-Token.');
             }
 
             $mitarbeiter = $this->getUser();
@@ -42,6 +46,7 @@ class UebersichtController extends AbstractController
                 $stimme->setStatus($status);
                 $em->persist($stimme);
                 $em->flush();
+                $uebersichtCache->leeren($tag);
             }
 
             return $this->redirectToRoute('uebersicht');
@@ -67,17 +72,7 @@ class UebersichtController extends AbstractController
             $tag = $tage[0];
         }
 
-        $mitarbeiter = array_values(array_filter(
-            $mitarbeiterRepo->findBy([], ['benutzername' => 'ASC']),
-            fn ($m) => !$m->isAdmin(),
-        ));
-
-        $stimmen = [];
-        foreach ($verfuegbarkeitRepo->findAmTag($tag) as $v) {
-            if (!$v->getMitarbeiter()->isAdmin()) {
-                $stimmen[$v->getMitarbeiter()->getId()] = $v->getStatus();
-            }
-        }
+        ['mitarbeiter' => $mitarbeiter, 'stimmen' => $stimmen] = $uebersichtCache->laden($tag);
 
         return $this->render('uebersicht/index.html.twig', [
             'tag' => $tag,

@@ -15,6 +15,7 @@
                     {% if is_granted('ROLE_ADMIN') %}
                         <a href="{{ path('mitarbeiter_index') }}">Mitarbeiter</a>
                     {% endif %}
+                    <a href="{{ path('hilfe') }}">Hilfe</a>
                     <a href="{{ path('datenschutz') }}">Datenschutz</a>
                     <span class="benutzer">Angemeldet als {{ app.user.benutzername }}</span>
                     <a href="{{ path('app_logout') }}">Abmelden</a>

@@ -23,6 +23,7 @@
                     <td>
                         <form method="post" action="{{ path('uebersicht') }}" class="abstimmen">
                             <input type="hidden" name="tag" value="{{ datum }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('abstimmen') }}">
                             {% for key, label in optionen %}
                                 <button type="submit" name="status" value="{{ key }}">{{ label }}</button>
                             {% endfor %}

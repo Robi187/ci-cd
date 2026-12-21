@@ -22,7 +22,7 @@ class UebersichtCache
     public function laden(\DateTimeImmutable $tag): array
     {
         return $this->uebersichtCache->get('tag_'.$tag->format('Y-m-d'), function (ItemInterface $item) use ($tag): array {
-            $item->tag(self::TAG);
+            $item->tag([self::TAG, self::TAG.'_'.$tag->format('Y-m-d')]);
 
             $mitarbeiter = [];
             foreach ($this->mitarbeiterRepo->findBy([], ['benutzername' => 'ASC']) as $m) {
@@ -42,8 +42,14 @@ class UebersichtCache
         });
     }
 
-    public function leeren(): void
+    public function leeren(?\DateTimeImmutable $tag = null): void
     {
-        $this->uebersichtCache->invalidateTags([self::TAG]);
+        $etikett = self::TAG;
+
+        if ($tag !== null) {
+            $etikett .= '_'.$tag->format('Y-m-d');
+        }
+
+        $this->uebersichtCache->invalidateTags([$etikett]);
     }
 }

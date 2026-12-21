@@ -46,7 +46,7 @@ class UebersichtController extends AbstractController
                 $stimme->setStatus($status);
                 $em->persist($stimme);
                 $em->flush();
-                $uebersichtCache->leeren();
+                $uebersichtCache->leeren($tag);
             }
 
             return $this->redirectToRoute('uebersicht');

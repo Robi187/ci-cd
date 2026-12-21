@@ -33,6 +33,7 @@ security:
         - { path: ^/datenschutz, roles: PUBLIC_ACCESS }
         - { path: ^/mitarbeiter, roles: ROLE_ADMIN }
         - { path: ^/, roles: ROLE_USER }
+        - { path: ^/hilfe, roles: ROLE_USER }
 
 
 when@test:

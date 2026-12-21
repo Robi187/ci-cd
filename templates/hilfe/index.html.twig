@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Hilfe</h1>
+
+    <form method="post" action="{{ path('hilfe') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('hilfe') }}">
+        <label>Deine Frage <input type="text" name="frage" value="{{ frage }}" maxlength="300" required></label>
+        <button type="submit">Fragen</button>
+    </form>
+
+    {% if antwort %}
+        <p>{{ antwort|nl2br }}</p>
+        <p><small>Automatisch erzeugte Antwort, sie kann Fehler enthalten.</small></p>
+    {% endif %}
+{% endblock %}

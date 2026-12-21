@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer
+
+      - name: Composer-Cache
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('composer.lock') }}
+
+      - run: composer install --no-interaction --no-progress --prefer-dist --no-scripts
+      - run: composer validate --no-check-publish
+      - run: find src -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: php bin/console lint:yaml config
+      - run: php bin/console lint:twig templates
+      - run: php bin/console lint:container
+
+  mirror:
+    needs: lint
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gitlab-mirror
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push nach GitLab
+        env:
+          GITLAB_REPO: ${{ secrets.GITLAB_REPO }}
+          GITLAB_USER: ${{ secrets.GITLAB_USER }}
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          if [ -z "$GITLAB_REPO" ] || [ -z "$GITLAB_USER" ] || [ -z "$GITLAB_TOKEN" ]; then
+            echo "::error::Secrets GITLAB_REPO, GITLAB_USER und GITLAB_TOKEN müssen gesetzt sein."
+            exit 1
+          fi
+          REPO="${GITLAB_REPO#https://}"
+          git push "https://${GITLAB_USER}:${GITLAB_TOKEN}@${REPO}" HEAD:refs/heads/main
